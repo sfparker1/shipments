@@ -3685,6 +3685,11 @@ def page(body, favicon=None, current=None):
         account = '<a href=/connect>Connect to Acumatica</a>'
     nav = "".join('<a href="%s"%s>%s</a>' % (href, ' class=current' if key == current else '', label)
                   for key, href, label in NAV_ITEMS)
+    # sister tool (packing lists -> Acumatica PO receipts); set PACKING_URL="" to hide the link
+    _pk = (os.environ.get("PACKING_URL", "https://packing-list-acumatica.onrender.com") or "").strip().rstrip("/")
+    if _pk.startswith("http"):
+        nav += ('<a href="%s" target=_blank rel=noopener title="Opens the Packing List Processor">'
+                'Packing lists &#8599;</a>' % _pk.replace("&", "&amp;").replace('"', "&quot;"))
     return """<!doctype html><meta charset=utf-8><title>POE Shipment Agent</title>%s<style>%s</style>
 <header class=site-head><div class=head-inner>
 <div class=head-top><div class=brand-block><span class=eyebrow>Sand + Fog</span><h1 class=title>POE Shipment Agent</h1></div>
